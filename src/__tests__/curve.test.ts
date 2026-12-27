@@ -271,3 +271,20 @@ describe('"Real-world" problems (noisy data)', () => {
     });
   });
 });
+
+test('ranks steps using the same weights as the least-squares solve', () => {
+  const data = { x: [0, 1], y: [0, 10] };
+  const constant =
+    ([offset]: number[]) =>
+    () =>
+      offset;
+  const result = levenbergMarquardt(data, constant, {
+    initialValues: [9],
+    weights: [1, 3],
+    errorTolerance: 1e-12,
+  });
+
+  // Minimize c^2 + (10 - c)^2 / 9, whose minimum is at c = 1.
+  expect(result.parameterValues[0]).toBeCloseTo(1, 6);
+  expect(result.parameterError).toBeCloseTo(10, 6);
+});

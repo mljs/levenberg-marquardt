@@ -97,7 +97,7 @@ export default function step(
     hessianApproximation.set(i, i, hessianApproximation.get(i, i) + damping);
   }
   const jacobianWeightResidualError = gradientFunc.mmul(
-    residualError.scale('row', { scale: weights }),
+    residualError.mulColumnVector(weights),
   );
 
   // (damping * I + Jᵀ W J) is symmetric positive-definite for damping > 0, so a
