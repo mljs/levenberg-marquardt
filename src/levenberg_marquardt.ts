@@ -79,7 +79,7 @@ export function levenbergMarquardt(
 
     if (isNaN(error)) break;
 
-    if (error < optimalError - errorTolerance) {
+    if (error < optimalError) {
       optimalError = error;
       optimalParameters = parameters.slice();
     }
